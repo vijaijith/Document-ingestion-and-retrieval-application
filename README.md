@@ -1,2 +1,4 @@
 # Document ingestion and retrieval  application
-Upload Document and Ask questions
+Upload Documents and Ask questions
+using FASTAPI and DOCKER
+use fastAPI - Swagger UI
