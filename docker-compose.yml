@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # 1. Your FastAPI Application
+  fastapi-app:
+    build: ./app
+    ports:
+      - "8000:8000"
+    environment:
+      # Use the service name 'weaviate' instead of localhost
+      - WEAVIATE_HOST=http://weaviate:8080
+      # Use the service name 'ollama' for the ollama python client
+      - OLLAMA_HOST=http://ollama:11434
+    depends_on:
+      - weaviate
+      - ollama
+
+  # 2. Weaviate Vector Database
+  weaviate:
+    image: semitechnologies/weaviate:1.24.1
+    ports:
+      - "8080:8080"
+      - "50051:50051"
+    environment:
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: 'true'
+      PERSISTENCE_DATA_PATH: '/var/lib/weaviate'
+      DEFAULT_VECTORIZER_MODULE: 'none'
+      ENABLE_MODULES: ''
+      CLUSTER_HOSTNAME: 'node1'
+
+  # 3. Ollama (LLM Service)
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  ollama_data:

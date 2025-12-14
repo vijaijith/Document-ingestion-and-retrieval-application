@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+python-multipart
+pypdf2
+langchain-text-splitters
+sentence-transformers
+weaviate-client==3.24.1
+ollama
